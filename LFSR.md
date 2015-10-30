@@ -28,4 +28,13 @@ Each time you want to clock the LFSR, you just call the above code
 
 
 
+grab the number of bits you want by masking it off
+
+    byte reg = lfsr & B11111111;
+
+
+I generally shift it 4x to get a new number.  You can do 2 and 4, but if you do 3x, you actually reduce the number of total states.
+
+
+
 

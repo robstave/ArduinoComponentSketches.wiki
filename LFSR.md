@@ -7,7 +7,7 @@ The number of unique states should be 2^n -1.  In this case 2^16 -1 = 65535.
 This is the same LFSR as is described in the wikipedia. 
 https://en.wikipedia.org/wiki/Linear_feedback_shift_register
 
-[![Equivalent](https://github.com/robstave/ArduinoComponentSketches/blob/master/ACS-85%20ATTiny85%20sketches/ACS-85-0520/images/ACS-85-0520_ex.png)] 
+(https://github.com/robstave/ArduinoComponentSketches/blob/master/ACS-85%20ATTiny85%20sketches/ACS-85-0520/images/ACS-85-0520_ex.png)
 
 
 

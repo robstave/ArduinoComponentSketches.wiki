@@ -43,44 +43,47 @@ because sometimes the border cases get odd.  Instead I map it to a range like 50
 ` pattern =  mapPattern(map(pattern_t, 0, 1023, 0,  40));`
 
 
-`//Use this to tweek the feel of the pot.  If you are using an audio pot versus a linear, set this`
-`//value to 0`
-`#define MAP_VALUES_AS_LINEAR 0`
+```
+//Use this to tweek the feel of the pot.  If you are using an audio pot versus a linear, set this`//value #define MAP_VALUES_AS_LINEAR 0
 
-`#if MAP_VALUES_AS_LINEAR == 1`
-`  #define STATE0 10`
-`  #define STATE1 20`
-`  #define STATE2 30`
-`  #define STATE3 40`
-`#else`
-`  #define STATE0 5`
-`  #define STATE1 10`
-`  #define STATE2 20`
-`  #define STATE3 40`
-`#endif`
-` `
-`int mapPattern (int sample) {`
+#if MAP_VALUES_AS_LINEAR == 1
+  #define STATE0 10
+  #define STATE1 20
+  #define STATE2 30
+  #define STATE3 40
+#else
+  #define STATE0 5
+  #define STATE1 10
+  #define STATE2 20
+  #define STATE3 40
+#endif
 
-  `if (sample <= STATE0) {`
-    `return 0;`
-  `} else if (sample <= STATE1) {`
-    `return 1;`
-  `} else if (sample <= STATE2) {`
-    `return 2;`
-  `} else if (sample <= STATE3) {`
-    `return 3;`
-  `}`
-  `return 0;`
-`}`
+int mapPattern (int sample) {
+
+  if (sample <= STATE0) {
+    return 0;
+  } else if (sample <= STATE1) {
+    return 1;
+  } else if (sample <= STATE2) {
+    return 2;
+  } else if (sample <= STATE3) {
+    return 3;
+  }
+  return 0;
+}
+
+```
+
+
 
 
 As I'm writing this, I see that you could totally eliminate the mapping step and use the 0-1023 ranges like
-
-`  #define STATE0 128`
-`  #define STATE1 256`
-`  #define STATE2 512`
-`  #define STATE3 1024`
-
+```
+  #define STATE0 128
+  #define STATE1 256
+  #define STATE2 512
+  #define STATE3 1024
+```
 
 
 https://en.wikipedia.org/wiki/Potentiometer 

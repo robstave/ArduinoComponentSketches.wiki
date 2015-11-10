@@ -44,7 +44,10 @@ because sometimes the border cases get odd.  Instead I map it to a range like 50
 
 
 ```
-//Use this to tweek the feel of the pot.  If you are using an audio pot versus a linear, set this`//value #define MAP_VALUES_AS_LINEAR 0
+//Use this to tweek the feel of the pot.  
+//If you are using an audio pot versus a linear, set this value to 0
+
+ #define MAP_VALUES_AS_LINEAR 0
 
 #if MAP_VALUES_AS_LINEAR == 1
   #define STATE0 10

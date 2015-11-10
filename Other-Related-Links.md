@@ -20,7 +20,12 @@ Links to projects that are all in one deals
 
 
 [Mozzi] (http://sensorium.github.io/Mozzi/) a VERY good library for sound generation. Includes Midi stuff as well.  If your looking for an all in one library, this is excellent.
+
 [Granular Synth] (http://www.notesandvolts.com/2014/07/build-auduino-granular-synth-part-1.html) There are a ton of resources on how to build this project.  Good luck.
+
+[ROCKIT](http://hackmeopen.com/) There are a few things here, one is the rockit.  I need to look at it a bit more, but again, it appears to use the ATMega for LFO and voltage controls and offloads analog goodness where that needs to be.  It has two Digital Pots..which is a great way to offload vca and filtering.
+
+
 
 
 

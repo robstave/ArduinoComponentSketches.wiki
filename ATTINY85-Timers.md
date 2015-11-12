@@ -1,6 +1,66 @@
+#Timers and Clocks
+
+I am not an expert on this stuff, so what is here is mostly notes and observations.  Basically the
+microcontroller is driven by a clock.  This is configurable and can be an internal clock or external source.
 
 
+All sketches here are 8Mhz internal.
 
+The clocks drive the CPU as well as the timers which are basically counters that are hanging off of the bus.  You can configure these timers to trigger interrupts or drive PWM circuitry.  You can even set up the timers to run off a PLL 8x source.
+
+Many of your intro to Arduino type sketches use things like delay() and millis(). Under the hood, they
+are using the timers. If you are doing something like flashing a light or beeping, you can get away a delay in the loop.  Keep in mind that you can not do any other processing while you are doing the delay.  In addition, any other code running in your loop will run outside of the delay.  You might be able to do something like produce a 440hz tone, but if you try and read an analog value at the same time, you will need to cut your delay a bit.  
+
+## Using Delays in Loop
+
+### A horrible example 
+A pronounced version might be a loop that reads a value and uses that to set a delay between 1 second and 10 seconds.  Take this snippet.
+
+    void loop() {
+        int val1 = analogRead(SLIDER1);  
+        int sliderValue = map(val1, 0, 1020, 1000, 10000);
+        digitalWrite(LED1, HIGH);   // turn the LED on (HIGH is the voltage level)
+        delay(sliderValue);              // wait 
+        val1 = analogRead(SLIDER1);  
+        sliderValue = map(val1, 0, 1020, 1000, 10000);
+        digitalWrite(LED1, LOW);    // turn the LED off by making the voltage LOW
+        delay(sliderValue);              // wait 
+     }
+
+If you have the slider set for 1 second, you see the light flash 1 time per second.
+If you slide the slider to max, it will take one second to see the response, but then 10 seconds to see the next response.  It has to wait 10 seconds just to get the next reading.  It will feel REALLY sluggish.
+
+### A slightly better example
+
+see https://github.com/robstave/arduino-analog-read-experiments/blob/master/Blink_2_lights_loop.ino
+
+Rather than doing a long delay of 10 seconds, why not do 100 delays of 100ms?
+You check in every 100ms and read the analog pin to get a counter value. If it decreases, then the
+test is much faster and you can break the loop to a new setting.  You end up with a much more
+responsive feel to what you are controlling.  You do not even need to read the analog pin every time, you can stagger that too.
+
+
+## Using Timers directly
+Ok, so the above strategy has you checking values much faster, however, if you want a solid piece of code that outputs something like a 440 Hz without changing much, you are going to need to use the timers directly.
+
+The strategy is to set up the timer to call an interrupt every x clock cycles.  You do your processing
+in the interrupt handler.  This runs at a much higher priority than the loop code, so it will be timely and consistent. (Assuming you keep your handler short and sweet).
+
+
+### Long interrupt handlers
+
+You can end up with interrupt handlers that are too long.  In these cases, we are dealing in the audio realm, so sometimes you can catch the bug with your ears.  Otherwise, your best bet is to get out your calculator, and determine what you expect to see.  Then use a frequency counter (many voltmeters have them) or your scope to verify that you are hitting that frequency.
+
+
+* Keep your interrupt handlers small.
+* if using variables, use the smallest you can.  Byte vs int and so on.
+* Can you shift by 2 rather than divide by 4?
+* Avoid AnalogRead and DigitalWrite.  Manipulate the Ports directly if you can.
+* Offset PWM to the Timers if you have room.
+* Do your math and use a scope or freq counter to verify.
+
+
+ 
 
 # Clock 0
 

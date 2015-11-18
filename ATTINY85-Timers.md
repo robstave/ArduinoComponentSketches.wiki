@@ -61,6 +61,20 @@ You can end up with interrupt handlers that are too long.  In these cases, we ar
 
 
  
+## Timer and Millis
+The Delay api in the library actually does use one of the timers. (timer0) The easy way to figure it out
+is to just check for it.  This will fail in the compile, but tell you what you need to know.
+
+ 
+    #if TIMER_TO_USE_FOR_MILLIS == 0
+      #error TIMER_TO_USE_FOR_MILLIS is 0
+    #endif
+    #if TIMER_TO_USE_FOR_MILLIS == 1
+      #error TIMER_TO_USE_FOR_MILLIS is 1
+    #endif
+
+
+
 
 # Clock 0
 

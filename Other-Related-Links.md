@@ -25,7 +25,7 @@ Links to projects that are all in one deals
 
 [ROCKIT](http://hackmeopen.com/) There are a few things here, one is the rockit.  I need to look at it a bit more, but again, it appears to use the ATMega for LFO and voltage controls and offloads analog goodness where that needs to be.  It has two Digital Pots..which is a great way to offload vca and filtering.
 
-
+[PWM](http://www.technoblogy.com/show?QVN) Generating waveforms on the ATTINY using PWM
 
 
 

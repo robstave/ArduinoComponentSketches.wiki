@@ -1,20 +1,20 @@
-#Timers and Clocks
+# Timers and Clocks
 
-I am not an expert on this stuff, so what is here is mostly notes and observations.  Basically the
-microcontroller is driven by a clock.  This is configurable and can be an internal clock or external source.
+I am not an expert on this stuff, so what you are going to find here are mostly notes and observations.  :)
 
+For the majority of these sketches, we are using the ATTINY with its internal clock running at 8Mhz.
+This is of course configurable, but considering that the ATTINY85 has only 8 pins (and two are reserved for
++/gnd) we do not have a whole lot of options for configuring the clock.  Really we have that reset pin and an external crystal would burn two more pins.  We can always go slower, but who wants that?
 
-All sketches here are 8Mhz internal.
+The clock drives the CPU as well as the timers which are basically counters that are hanging off of the bus.  You can configure these timers to trigger interrupts or drive PWM circuitry.  You can even set up the timers to run off a PLL that is running at 8x the clock speed.
 
-The clocks drive the CPU as well as the timers which are basically counters that are hanging off of the bus.  You can configure these timers to trigger interrupts or drive PWM circuitry.  You can even set up the timers to run off a PLL 8x source.
-
-Many of your intro to Arduino type sketches use things like delay() and millis(). Under the hood, they
+Many of your _Intro to Arduino_ type sketches use things like delay() and millis(). Under the hood, they
 are using the timers. If you are doing something like flashing a light or beeping, you can get away a delay in the loop.  Keep in mind that you can not do any other processing while you are doing the delay.  In addition, any other code running in your loop will run outside of the delay.  You might be able to do something like produce a 440hz tone, but if you try and read an analog value at the same time, you will need to cut your delay a bit.  
 
 ## Using Delays in Loop
 
 ### A horrible example 
-A pronounced version might be a loop that reads a value and uses that to set a delay between 1 second and 10 seconds.  Take this snippet.
+A pronounced version might be a loop that reads a value and then uses that value to set a delay between 1 second and 10 seconds.  Take this snippet.
 
     void loop() {
         int val1 = analogRead(SLIDER1);  
@@ -34,11 +34,11 @@ If you slide the slider to max, it will take one second to see the response, but
 
 see https://github.com/robstave/arduino-analog-read-experiments/blob/master/Blink_2_lights_loop.ino
 
-Rather than doing a long delay of 10 seconds, why not do 100 delays of 100ms?
-You check in every 100ms and read the analog pin to get a counter value. If it decreases, then the
-test is much faster and you can break the loop to a new setting.  You end up with a much more
-responsive feel to what you are controlling.  You do not even need to read the analog pin every time, you can stagger that too.
-
+Rather than doing a long delay of 10 seconds, why not break it up into 100 delays of 100ms?
+You check in every 100ms and read the analog pin to get a counter value. If it decreases, then you can break the loop 
+and set a new value.  You end up with a much more
+responsive feel to what you are controlling.  You do not even need to read the analog pin every time.
+It can be staggered as well.
 
 ## Using Timers directly
 Ok, so the above strategy has you checking values much faster, however, if you want a solid piece of code that outputs something like a 440 Hz without changing much, you are going to need to use the timers directly.
@@ -75,8 +75,15 @@ is to just check for it.  This will fail in the compile, but tell you what you n
 
 
 
+# Timer prescaler values
+These are the values that we use to configure the timer.
+If you are doing something like checking a temperature every hour, there is no 
+need to have your clock going all that fast.  You can also scale your timers down as well
+with the following prescalers.  You will probably find much better references on the 
+details around the web.  Ultimately though, these are the tables you will keep on 
+coming back too. 
 
-# Clock 0
+## Timer 0
 
 ### Clock 0 Select Bits
 
@@ -92,7 +99,7 @@ is to just check for it.  This will fail in the compile, but tell you what you n
 |  1     |  1     |  1     |  External clock source on T0 pin. Clock on rising edge. |
 
 
-# Clock 1
+## Timer 1
 
 ### Clock 1 select bits
 

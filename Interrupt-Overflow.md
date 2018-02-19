@@ -6,11 +6,9 @@ The ATTINY85 can do some pretty neat stuff, but when its running at 8Mhz, you ha
 8MHz/44.1KHZ = 181 clock cycles per interrupt.
 ```
 
-You will spend a minimum of 10% of that just setting up and getting out of the interrupt.
+You will spend a minimum of 10% of that just setting up and getting out of the interrupt. See [Arduino interrupts](https://billgrundmann.wordpress.com/2009/03/02/the-overhead-of-arduino-interrupts/).
 
-[Arduino interrupts](https://billgrundmann.wordpress.com/2009/03/02/the-overhead-of-arduino-interrupts/)
-
-So the key to using Arduino for audio applications is sometimes going to a balance between extreme engineering and scaled down expectations.
+So the key to using Arduino for audio applications is sometimes going to a balance between extreme engineering and scaled down expectations.  
 
 # Bit banging VCO
 
@@ -94,7 +92,20 @@ I you want a nice frequency resolution at higher frequencies, this is NOT the wa
 
 
 What marginal improvements could be made?
-For one, we are actually using one timer for two Oscillators.  Instead, we should consider one per.  That would reduce the over all interrupt
+For one, we are actually using one timer for two Oscillators.  Instead, we should consider one per pin, and ditch that third pin mixing code.  Its just there for fun anyways.  That would reduce the over all interrupt code to just a flip. 
+Since the OCR1A value is larger than a byte, you can get better resolution as well.
+
+What about DDS?
+Absolutely.  In this case, making an 8Mhz chip work with 2-3 hz resolution at 6KHz frequencies is a lot to ask with just timer interrupts.  Lets say your sample rate was 20Hz.  
+- If you flipped a bit every interrupt, that would give you a 10hz square wave.
+- If you flipped a bit every other interrupt, that would give you a 5 hz square wave.
+- If you flipped a bit every third interrupt, that would give you a 3.33 hz square wave.
+
+With DDS, you would instead use tables to approximate where the wave should be and output your value based on a pointer to a wave table.  It would not be perfect, but you would be able to get 8 Hz and 9 Hz much better. 
+
+These strategies use PWM and a low pas filter to generate the signal. It is no longer one bit.  Tradeoffs right :)
+
+Some good example are [Mozzi](http://sensorium.github.io/Mozzi/) and [Illutron](https://github.com/dzlonline/the_synth)
 
 
 

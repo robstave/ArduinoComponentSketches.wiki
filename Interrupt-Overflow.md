@@ -50,17 +50,47 @@ Every time we enter the loop, if we have counted up to our number, we flip the p
 For a counter value of 108, we find our theoretical frequency to be:  Interrupt/(oscFreq1 * 2)
 
 so 
+
 | oscFreqCounter  | Freq  |
-|--|--|
-| 5 | 7,834hz |
-| 6 | 6535 |
-| 7 | 5596 |
-| 8 | 4896 |
-| 9 | 4352 |
+|-----|-----|
+| 5 | 7,834 hz |
+| 6 | 6535 hz |
+| 7 | 5596 hz |
+| 8 | 4896 hz |
+| 9 | 4352 hz |
 | .. | .. |
-| 106 | 369 |
-| 107 | 366 |
-| 108 | 362 |
+| 106 | 369 hz |
+| 107 | 366 hz |
+| 108 | 362 hz |
+
+As you can see, there is a LOT of resolution for the lower frequencies and not so much for the higher ones.
+It does not have a smooth ramp in frequency at all.  
+
+This could be fixed by increasing the frequency of the interrupt.  However there comes a point where the interrupt will be interrupted by the interrupt and you will get no further gains.
+
+
+To see this, I uploaded the same sketch over an over across multiple OCR1A values.
+I did not really get the theoretical number to start with.  Who knows, its close enough to see the real issue.
+
+![interrupt](https://github.com/robstave/ArduinoComponentSketches/blob/master/notes/interrupts/limitingGraph1.png)
+
+The first line is the frequency of the highest note for the sketch in an ideal world.  As if the interrupt had no limitations.
+
+The next line is the code pretty much as is in ACS-0002.  I hardcoded the values, but the sketch is basically the same.
+Note with an OCR1 of around 35-40, it just stops.  The size of the interrupt is taking all the time allowed.
+
+The next line shows that it gets worse by switching out the BYTE with a SHORT.  Yes, just using a two byte variable makes the interrupt longer and thus reduces the highest available frequency.
+
+Whats the take away here?
+
+1) make your interrupts as small and fast as possible.  Use the smallest variables you can.
+2) Suit the design to the requirements.  In this case, I just needed a chip I could plop on a breadboard to
+make a square with the bonus of making it a bit tunable to suit my taste.   Anything more complicated is over engineered.
+I you want a nice frequency resolution at higher frequencies, this is NOT the way to do it.
+
+
+
+
 
 
 

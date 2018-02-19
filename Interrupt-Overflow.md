@@ -1,21 +1,24 @@
 # Overflowing your interrupts
 
-The ATTINY85 can do some pretty neat stuff, but when its running at 8Mhz, you have to do some tricks to squeeze out the most of it for audio applications.  Signal processing at 44.1Khz is not going to be easy to do.
+The ATTINY85 can do some pretty neat stuff, but when its running at 8Mhz, you have to do some tricks to squeeze out the most of it for audio applications.  Signal processing at 44.1Khz is not going to be easy to do. Considering:
 
+```
 8MHz/44.1KHZ = 181 clock cycles per interrupt.
+```
 
 You will spend a minimum of 10% of that just setting up and getting out of the interrupt.
 
 [Arduino interrupts](https://billgrundmann.wordpress.com/2009/03/02/the-overhead-of-arduino-interrupts/)
 
-So the key to using Arduino for audio applications is a balance between extreme engineering and scaled down expectations.
+So the key to using Arduino for audio applications is sometimes going to a balance between extreme engineering and scaled down expectations.
 
 # Bit banging VCO
 
 One of the strategies I have used in many of the sketches here is to just flip bits based on counter values.
+Just check a counter on a timed interrupt and flip bits accordingly. 
 This is not a particularly horrible approach, if you understand and accept the limitations.
 
-ACS-0002 is a pretty good example.  It is not a complicated sketch.  Just two analog reads and an interrupt timer that flips bits based on their respective counters.  In addition, there is a third bit that I flip based on a mix of the first two.
+[ACS-0002](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0002) is a pretty good example.  It is not a complicated sketch.  Just two analog reads and an interrupt timer that flips bits based on their respective counters.  In addition, there is a third bit that I flip based on a mix of the first two.
 
 Setup code is
 
@@ -28,10 +31,10 @@ Setup code is
   TCCR1 = _BV(CTC1) | _BV(CS11); // Start timer, ctc mode, prescaler clk/2
 ```
 
-So we are setting up timer one to invoke the interrupt at 
+So we are setting up timer one to invoke the interrupt with the OCR1A at 50.
 
 ```
-8 MHZ / ( Prescaler * (OCR+1)) = 8,000,000/2/51 = 78,431
+8 MHZ / ( clock Prescaler * (OCR+1)) = 8,000,000/2/51 = 78,431 Hz
 ```
 
 The basic snippet used in the interrupt is: 
@@ -66,11 +69,12 @@ so
 As you can see, there is a LOT of resolution for the lower frequencies and not so much for the higher ones.
 It does not have a smooth ramp in frequency at all.  
 
-This could be fixed by increasing the frequency of the interrupt.  However there comes a point where the interrupt will be interrupted by the interrupt and you will get no further gains.
+The upper resolution could increasing the frequency of the interrupt.  However there comes a point where the interrupt will be interrupted by the interrupt and you will get no further gains.
 
+At 78khz we are at close to 100 cycles an interrupt. Reducing it more will start to cause issues.
 
-To see this, I uploaded the same sketch over an over across multiple OCR1A values.
-I did not really get the theoretical number to start with.  Who knows, its close enough to see the real issue.
+To see this, I uploaded the same sketch over and over across multiple OCR1A values.
+I did not really get the theoretical number to start with.  Not sure why, but its close enough to illustrate the issue.
 
 ![interrupt](https://github.com/robstave/ArduinoComponentSketches/blob/master/notes/interrupts/limitingGraph1.png)
 
@@ -89,7 +93,8 @@ make a square with the bonus of making it a bit tunable to suit my taste.   Anyt
 I you want a nice frequency resolution at higher frequencies, this is NOT the way to do it.
 
 
-
+What marginal improvements could be made?
+For one, we are actually using one timer for two Oscillators.  Instead, we should consider one per.  That would reduce the over all interrupt
 
 
 

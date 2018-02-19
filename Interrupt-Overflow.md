@@ -26,11 +26,13 @@ Setup code is
   OCR1C = 50;                //set the compare value  ??? needed
   TIMSK = _BV(OCIE1A);        //interrupt on Compare Match A
   TCCR1 = _BV(CTC1) | _BV(CS11); // Start timer, ctc mode, prescaler clk/2
-``
+```
 
 So we are setting up timer one to invoke the interrupt at 
 
+```
 8 MHZ / ( Prescaler * (OCR+1)) = 8,000,000/2/51 = 78,431
+```
 
 The basic snippet used in the interrupt is: 
 
@@ -41,16 +43,24 @@ The basic snippet used in the interrupt is:
   }
   oscCounter1++;
 ```
-I read the value of the Analog pin and map it between 5 and 108   to _oscFreq1_ (somewhat arbitrary numbers)
+We read the value of the Analog pin and map it between 5 and 108   to _oscFreq1_ (somewhat arbitrary numbers)
 
 Every time we enter the loop, if we have counted up to our number, we flip the pin and reset the counter.
 
 For a counter value of 108, we find our theoretical frequency to be:  Interrupt/(oscFreq1 * 2)
 
 so 
-5 = 78431/10 = 7,831 hz
-6 = 6535 hz
-7
+| oscFreqCounter  | Freq  |
+|--|--|
+| 5 | 7,834hz |
+| 6 | 6535 |
+| 7 | 5596 |
+| 8 | 4896 |
+| 9 | 4352 |
+| .. | .. |
+| 106 | 369 |
+| 107 | 366 |
+| 108 | 362 |
 
 
 

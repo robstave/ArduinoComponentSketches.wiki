@@ -25,10 +25,12 @@ The nice thing about DDS is you can do vibrato to FM by tweaking your offset ove
 
 Volts per hertz just means that the relationship is linear.  In DDS, offsets to freq might end up like
 
+
+|   |   |
 |---|---|
-| 1 Volt | 200 hz |
-| 2 Volt | 400 hz |
-| 3 Volt | 600 hz |
+| 1 Volt  | 200 hz  |
+| 2 Volt  | 400 hz  |  
+| 3 Volt  |  600 hz  | 
 
 It will not sound right if your pushing a CV from a sequencer
 

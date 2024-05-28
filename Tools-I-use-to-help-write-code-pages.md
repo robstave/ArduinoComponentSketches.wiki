@@ -5,3 +5,4 @@ https://mally.stanford.edu/~sr/computing/latex-example.html
 
 ------
 embed google pics
+https://www.labnol.org/embed/google/photos

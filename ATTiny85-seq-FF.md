@@ -1,11 +1,9 @@
 
-370
-Clock Divider
+ACS-85-0370 Clock Divider
 https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0370
 
 
-375
-Euclidian Counter
+ACS-85-0375 Euclidian Counter
 https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0375
 
 

@@ -1,0 +1,32 @@
+
+370
+Clock Divider
+https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0370
+
+
+375
+Euclidian Counter
+https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0375
+
+
+0616
+Probability gate with fixed length and probs. 
+https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0616
+
+
+
+0617
+Probability Drop gate
+https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0617
+
+
+0620
+0621
+0630
+0641
+
+
+Other OK
+ACS-85-0360
+Counter with selectable divisors
+https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0360

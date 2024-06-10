@@ -1,3 +1,6 @@
+220?
+
+
 
 **ACS-85-0370** [Clock Divider](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0370)
 

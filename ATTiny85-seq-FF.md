@@ -22,12 +22,6 @@
 
 
 Other OK
-ACS-85-0360
-Counter with selectable divisors
-https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0360
-
-
-
 
 
 ACS-85-0011 can be thing too..with work

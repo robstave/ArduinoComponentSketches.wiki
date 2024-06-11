@@ -1,9 +1,5 @@
-220?
-
-
 
 **ACS-85-0370** [Clock Divider](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0370)
-
 
 **ACS-85-0375** [Euclidian Counter](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0375)
 
@@ -19,9 +15,9 @@
 
 **ACS-85-0641** [Afrocuban rhythm](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0641)
 
-
-
 Other OK
+
+220?
 
 
 ACS-85-0011 can be thing too..with work

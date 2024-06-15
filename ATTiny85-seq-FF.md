@@ -18,6 +18,9 @@
 Other OK
 
 220?
+
+351 
+
 0625
 125 can be...just add a sync and square out 
 ACS-85-0011 can be thing too..with work

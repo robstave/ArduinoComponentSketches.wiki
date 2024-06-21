@@ -3,6 +3,8 @@
 
 This is a form factor that I have reused a lot.
 
+# Sketches that work well
+
 
 **ACS-85-0370** [Clock Divider](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0370)
 
@@ -20,7 +22,15 @@ This is a form factor that I have reused a lot.
 
 **ACS-85-0641** [Afrocuban rhythm](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0641)
 
-Other OK
+
+# Sketches that work OK
+
+**ACS-85-0110** [High Hat Jan Ostman](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0110)
+
+
+**ACS-85-0111** [Snare Jan Ostman](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0111)
+
+# Scheck
 
 220?
 
@@ -30,4 +40,4 @@ Other OK
 125 can be...just add a sync and square out 
 ACS-85-0011 can be thing too..with work
 
-110 and 111 maybe
+ 

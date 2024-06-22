@@ -35,7 +35,7 @@ This is a form factor that I have reused a lot.
 # Bit of a stretch
 
 **ACS-85-0351** [Detune](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0351)
-
+**ACS-85-0040** [vco w chiptune](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0040)
 
 # check
 

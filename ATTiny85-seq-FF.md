@@ -40,9 +40,9 @@ This is a form factor that I have reused a lot.
 # check
 
  
- 
-0625
-125 can be...just add a sync and square out 
+- 0352 0353  this might work.  Try out first
+- 0625
+- 125 can be...just add a sync and square out 
 ACS-85-0011 can be thing too..with work
 
  

@@ -30,10 +30,15 @@ This is a form factor that I have reused a lot.
 
 **ACS-85-0111** [Snare Jan Ostman](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0111)
 
-# Scheck
 
-220?
+# Bit of a stretch
 
+**ACS-85-0111** [Trig to Gate](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0220)
+
+
+# check
+
+ 
 351 
 
 0625

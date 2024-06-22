@@ -30,17 +30,17 @@ This is a form factor that I have reused a lot.
 
 **ACS-85-0111** [Snare Jan Ostman](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0111)
 
+**ACS-85-0220** [Trig to Gate](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0220)
 
 # Bit of a stretch
 
-**ACS-85-0111** [Trig to Gate](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0220)
+**ACS-85-0351** [Detune](https://github.com/robstave/ArduinoComponentSketches/tree/master/ACS-85%20ATTiny85%20sketches/ACS-85-0351)
 
 
 # check
 
  
-351 
-
+ 
 0625
 125 can be...just add a sync and square out 
 ACS-85-0011 can be thing too..with work
